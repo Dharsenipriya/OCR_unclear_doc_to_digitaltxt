@@ -87,6 +87,48 @@ function initializeEventListeners() {
             }
         });
     });
+    
+    document.getElementById('play-tts-translated-btn').addEventListener('click', function() {
+        const text = document.getElementById('translated-text-display').innerText;
+        const language = document.getElementById('target-language').value || 'en';
+        fetch('/tts_translated', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text, language })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.audio_url) {
+                const audio = document.getElementById('tts-translated-audio');
+                audio.src = data.audio_url + '?t=' + new Date().getTime();
+                audio.style.display = 'block';
+                audio.play();
+            }
+        });
+    });
+    
+    document.getElementById('ner-btn').addEventListener('click', function() {
+        const text = document.getElementById('extracted-text').innerText || document.getElementById('translated-text-display').innerText;
+        fetch('/ner', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text })
+        })
+        .then(response => response.json())
+        .then(data => {
+            const container = document.getElementById('ner-results');
+            if (data.entities && data.entities.length > 0) {
+                let html = '<h4>Named Entities:</h4><ul>';
+                data.entities.forEach(ent => {
+                    html += `<li><strong>${ent.text}</strong> <span style="color:#6366f1;">(${ent.label})</span></li>`;
+                });
+                html += '</ul>';
+                container.innerHTML = html;
+            } else {
+                container.innerHTML = '<p>No entities found.</p>';
+            }
+        });
+    });
 }
 
 // File handling functions

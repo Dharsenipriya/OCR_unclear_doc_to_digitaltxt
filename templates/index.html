@@ -549,6 +549,21 @@
           </button>
           <audio id="tts-audio" controls style="display:none;"></audio>
         </div>
+
+        <div id="tts-translated-controls">
+          <button class="btn" id="play-tts-translated-btn">
+            <i class="fas fa-volume-up"></i> Play Translated Speech
+          </button>
+          <audio id="tts-translated-audio" controls style="display:none;"></audio>
+        </div>
+
+        <!-- Add after your text display -->
+        <div id="ner-controls">
+          <button class="btn" id="ner-btn">
+            <i class="fas fa-highlighter"></i> Highlight Entities
+          </button>
+        </div>
+        <div id="ner-results"></div>
     </div>
 
     <script src="static/app.js"></script>

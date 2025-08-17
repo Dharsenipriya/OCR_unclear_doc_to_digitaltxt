@@ -16,6 +16,7 @@ from models.translation_model import create_translation_model
 from models.export_model import ExportModel
 from utils import ExportModel as UtilsExportModel  # Fixed export model
 from models.tts_model import text_to_speech
+from models.ner_model import extract_entities
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -697,6 +698,26 @@ def tts():
         return jsonify({'error': 'No text provided'}), 400
     text_to_speech(text, language, output_path)
     return jsonify({'audio_url': output_path})
+
+@app.route('/tts_translated', methods=['POST'])
+def tts_translated():
+    data = request.json
+    text = data.get('text', '')
+    language = data.get('language', 'en')
+    output_path = 'static/tts_translated.mp3'
+    if not text:
+        return jsonify({'error': 'No text provided'}), 400
+    text_to_speech(text, language, output_path)
+    return jsonify({'audio_url': output_path})
+
+@app.route('/ner', methods=['POST'])
+def ner():
+    data = request.json
+    text = data.get('text', '')
+    if not text:
+        return jsonify({'error': 'No text provided'}), 400
+    entities = extract_entities(text)
+    return jsonify({'entities': entities})
 
 if __name__ == '__main__':
     # Create necessary directories
