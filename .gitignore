@@ -1,0 +1,6 @@
+.env
+__pycache__
+temp_results
+temp_uploads
+*.pyc
+main1.html
